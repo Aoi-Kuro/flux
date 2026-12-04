@@ -12,7 +12,7 @@ manual.py, the manual's own demo drawings, goes the same way into
 course/figures/manual.js, keyed by name instead of an image file name, and so
 does inertia.py, the moments of inertia handout (course/figures/inertia.js).
 """
-import importlib, os, sys
+import importlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -29,6 +29,17 @@ def image_name(num):
 
 
 HANDMADE = os.path.join(HERE, 'handmade')
+
+# Display widths (display-widths.json): a figure whose viewBox width would
+# show it too big or too small gets data-w, its width on screen in px
+# (js/figure-style.js). The drawing itself is left as it is.
+with open(os.path.join(HERE, 'display-widths.json'), encoding='utf-8') as _fh:
+    WIDTHS = json.load(_fh)
+
+
+def sized(quiz, key, svg):
+    w = WIDTHS.get(str(quiz), {}).get(key)
+    return svg.replace('<svg', f'<svg data-w="{w}"', 1) if w else svg
 
 
 def handmade(quiz):
@@ -65,11 +76,14 @@ def export(quiz):
             continue
         first_key[fn] = key
         svg = fn().svg().replace(FONT_ATTR, '')
+        if numbered:
+            svg = sized(quiz, key, svg)
         assert '`' not in svg and '${' not in svg and '\\' not in svg, key
         lines.append(f"  // {caption}\n  F['{key}'] = `{svg}`;")
     for key, svg in hand.items():
         if key in done:
             continue
+        svg = sized(quiz, key, svg)
         assert '`' not in svg and '${' not in svg and '\\' not in svg, key
         lines.append(f"  // Hand-drawn (tools/figures/handmade/quiz{quiz}/{key[:-5]}.svg)\n  F['{key}'] = `{svg}`;")
     body = '\n'.join(lines)

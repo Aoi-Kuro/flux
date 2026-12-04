@@ -115,7 +115,7 @@ const Quiz_2_Problems = [
   { id:"P52", topic:"Magnetic Force", answer:7.8444330052938e-5, units:["T"],
     text:"A cosmic ray proton moving toward the Earth with speed of $4.6\\times10^{7}$ m s$^{-1}$ experiences a magnetic force of $5\\times10^{-16}$ N. What is the strength of the magnetic field if there is a 60° angle between the field and the proton's velocity? The elementary charge is $e = 1.6 \\times 10^{-19}$ C." },
   { id:"P53", topic:"Magnetic Force", answer:0.4270023609375, units:["m"],
-    text:"A cosmic-ray electron moves at $6 \\times 10^{6}$ m/s perpendicular to Earth’s magnetic field at an altitude where the field strength is $8 \\times 10^{-5}$ T. What is the radius of the circular path that the electron follows? The mass of the electron is $m_{\\text{e}} = 9.1093837 \\times 10^{-31}$ kg. The elementary charge is $e = 1.6 \\times 10^{-19}$ C." },
+    text:"A cosmic-ray electron moves at $6 \\times 10^{6}$ m s$^{-1}$ perpendicular to Earth’s magnetic field at an altitude where the field strength is $8 \\times 10^{-5}$ T. What is the radius of the circular path that the electron follows? The mass of the electron is $m_{\\text{e}} = 9.1093837 \\times 10^{-31}$ kg. The elementary charge is $e = 1.6 \\times 10^{-19}$ C." },
   { id:"P54", topic:"Magnetic Force", answer:4.8e-19, units:["C"],
     text:"An ion with a mass of $1.6\\times10^{-26}$ kg travels with $17.82\\times10^{6}$ m s$^{-1}$ speed perpendicular to a 2.2-T magnetic field, which makes it move along a circular arc with a 0.27-m radius. What positive charge is on the ion?" },
   { id:"P55", topic:"Magnetic Force", answer:0.80434666527493, units:["N/m"],
