@@ -10,7 +10,7 @@ How a course is set up is described in
 
 > Live site: https://lumenus.pages.dev
 >
-> Source: https://github.com/Aoi-Kuro/flux
+> Source: https://github.com/Aoi-Kuro/lumen
 >
 > Database: Supabase project `tnvdwirpveqnjyvbuxvw` ("Lumen", formerly "Flux"; eu-west-1, Ireland)
 
